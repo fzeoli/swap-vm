@@ -14,3 +14,10 @@ build
 venv/
 broadcast
 .yarn
+
+# Hardhat
+cache-hardhat/
+artifacts-hardhat/
+ignition/deployments/
+typechain-types/
+dist/

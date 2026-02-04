@@ -1,6 +1,7 @@
 {
   "name": "@1inch/swap-vm",
   "version": "0.0.5",
+  "type": "module",
   "description": "Swap Virtual Machine protocol to build token swap strategies with programmable instruction sequences",
   "main": "index.js",
   "directories": {
@@ -13,12 +14,33 @@
     "@openzeppelin/contracts": "5.4.0",
     "forge-std": "github:foundry-rs/forge-std#v1.11.0"
   },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.7",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.0.7",
+    "@nomicfoundation/hardhat-keystore": "^3.0.0",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.0",
+    "@nomicfoundation/hardhat-node-test-runner": "^3.0.0",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.2",
+    "@nomicfoundation/hardhat-viem": "^3.0.2",
+    "@nomicfoundation/hardhat-viem-assertions": "^3.0.5",
+    "@nomicfoundation/hardhat-verify": "^3.0.0",
+    "@nomicfoundation/ignition-core": "^3.0.7",
+    "@types/node": "^20.0.0",
+    "hardhat": "^3.1.6",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.4.0",
+    "viem": "^2.43.0"
+  },
   "resolutions": {
     "elliptic": "6.6.1"
   },
   "scripts": {
+    "postinstall": "node scripts/patch-packages.mjs",
     "test": "forge test",
+    "test:hardhat": "npx hardhat test",
     "build": "forge build",
+    "build:hardhat": "npx hardhat compile",
+    "deploy:hardhat": "npx hardhat ignition deploy",
     "lint": "forge fmt --check",
     "format": "forge fmt",
     "snapshot": "forge snapshot --force --no-match-test \"testFuzz_*\""
